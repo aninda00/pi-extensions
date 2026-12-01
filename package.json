@@ -1,0 +1,15 @@
+{
+  "name": "aninda-extensions",
+  "version": "0.1.0",
+  "description": "Personal extensions for Pi coding agent",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": ["pi", "extensions"],
+  "author": "Aninda",
+  "license": "MIT",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "^1.7.0"
+  }
+}

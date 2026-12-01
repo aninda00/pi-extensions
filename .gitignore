@@ -1,0 +1,11 @@
+/*
+!/.gitignore
+!/package.json
+!/browse/
+!/life-lists/
+!/memory/
+!/model-test/
+!/news/
+!/permission-gate/
+!/task-notification/
+!/wakeup/
