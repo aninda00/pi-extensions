@@ -2,6 +2,8 @@
 import { Type } from "@sinclair/typebox";
 import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 
+const RULES = `Output two sections: Global, Bangladesh. Per section: 5-7 top stories, deduplicated across sources, grouped by theme (politics, economy, energy, tech, other). Each story: one line, max 20 words, then (Source) and the link. Put energy/oil & gas/CCUS stories first. No opinions, no filler. If a feed failed, say which.`;
+
 const FEEDS: Record<string, [string, string][]> = {
   global: [
     ["BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"],
@@ -46,7 +48,7 @@ export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "get_news",
     label: "Get News",
-    description: "Fetch latest headlines from free RSS feeds. scope: global, local (Bangladesh), or both.",
+    description: "Fetch latest headlines from free RSS feeds. scope: global, local (Bangladesh), or both. " + RULES,
     parameters: Type.Object({
       scope: Type.Union([Type.Literal("global"), Type.Literal("local"), Type.Literal("both")]),
       per_feed: Type.Optional(Type.Number({ description: "Items per feed, default 5" })),
@@ -69,7 +71,7 @@ export default function (pi: ExtensionAPI) {
   pi.registerCommand("news", {
     description: "Top global + local news digest",
     handler: async (args: string) => {
-      pi.sendUserMessage(`Give me the news digest. ${args || "both"}`);
+      pi.sendUserMessage(`Give me the news digest. ${args || "both"}. ${RULES}`);
     },
   });
 }
